@@ -1,0 +1,270 @@
+/* =========================================================
+   LifeTrack AI — Design tokens
+   Palette born from the day/night cycle of the five prayers:
+   dawn amber -> midday sky -> dusk rose -> deep plum night.
+   ========================================================= */
+:root{
+  --night-indigo: #1B2A4A;
+  --dawn-amber:   #E8A54B;
+  --midday-sky:   #6FA8C7;
+  --dusk-rose:    #C2678F;
+  --deep-plum:    #4A3B5C;
+  --growth-green: #4E8368;
+  --growth-green-dim: #4E8368aa;
+
+  --bg:        #F5F3EC;
+  --bg-alt:    #ECE9E0;
+  --card-bg:   #FFFFFF;
+  --ink:       #23262B;
+  --ink-soft:  #5B5F6B;
+  --border:    #E2DED2;
+  --danger:    #B5533C;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 14px rgba(27,42,74,0.07);
+  --shadow-lg: 0 8px 30px rgba(27,42,74,0.12);
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+[data-theme="dark"]{
+  --bg:        #10131C;
+  --bg-alt:    #161B27;
+  --card-bg:   #1A2033;
+  --ink:       #EDEFF5;
+  --ink-soft:  #A2A8BC;
+  --border:    #2A3145;
+  --night-indigo: #8FB2E8;
+}
+
+*{ box-sizing: border-box; }
+html,body{ margin:0; padding:0; }
+body{
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  transition: background .25s ease, color .25s ease;
+}
+
+h1,h2,h3{ font-family: var(--font-display); font-weight: 600; margin: 0 0 4px; color: var(--ink); }
+h1{ font-size: 1.9rem; letter-spacing: -0.01em; }
+h2{ font-size: 1.25rem; }
+h3{ font-size: 1.05rem; margin-bottom: 10px; }
+p{ margin: 0; }
+.sub{ color: var(--ink-soft); font-size: 0.92rem; }
+
+/* ---------- Top bar ---------- */
+.topbar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 14px 20px;
+  background: var(--night-indigo);
+  color: #fff;
+  position: sticky; top:0; z-index: 40;
+}
+.brand{ display:flex; align-items:center; gap:8px; font-family: var(--font-display); font-size:1.3rem; }
+.brand-mark{ color: var(--dawn-amber); font-size:1.4rem; }
+.brand-name em{ font-style: normal; color: var(--dawn-amber); }
+.topbar-right{ display:flex; align-items:center; gap:10px; }
+.today-date{ font-family: var(--font-mono); font-size:0.8rem; opacity:0.85; display:none; }
+.icon-btn{
+  background: rgba(255,255,255,0.12); border:none; color:#fff;
+  width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:1rem;
+  display:flex; align-items:center; justify-content:center;
+}
+.icon-btn:hover{ background: rgba(255,255,255,0.22); }
+.nav-toggle{ display:flex; }
+
+/* ---------- Layout shell ---------- */
+.app-shell{ display:flex; min-height: calc(100vh - 62px); }
+
+.sidenav{
+  width: 220px; flex-shrink:0; background: var(--card-bg);
+  border-right: 1px solid var(--border);
+  padding: 16px 10px; display:flex; flex-direction:column; gap:4px;
+}
+.nav-item{
+  display:flex; align-items:center; gap:10px;
+  background:none; border:none; text-align:left; cursor:pointer;
+  padding: 10px 12px; border-radius: var(--radius-sm);
+  font-family: var(--font-body); font-size: 0.94rem; color: var(--ink-soft);
+}
+.nav-item:hover{ background: var(--bg-alt); color: var(--ink); }
+.nav-item.active{ background: var(--night-indigo); color:#fff; }
+
+.content{ flex:1; padding: 24px 28px 60px; max-width: 1100px; }
+
+.panel-head{ margin-bottom: 18px; }
+
+/* ---------- Tabs ---------- */
+.tab-panel{ display:none; animation: fadeIn .25s ease; }
+.tab-panel.active{ display:block; }
+@keyframes fadeIn{ from{opacity:0; transform: translateY(6px);} to{opacity:1; transform:none;} }
+
+/* ---------- Cards ---------- */
+.card{
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.grid-cards{ display:grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap:14px; margin-bottom:18px; }
+.stat-card{ display:flex; flex-direction:column; gap:6px; }
+.stat-card.small{ padding:14px 18px; }
+.stat-label{ font-size:0.78rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing:0.04em; }
+.stat-value{ font-family: var(--font-mono); font-size:1.6rem; font-weight:700; }
+.mini-bar{ height:6px; background: var(--bg-alt); border-radius:4px; overflow:hidden; margin-top:4px; }
+.mini-fill{ height:100%; width:0%; background: var(--growth-green); transition: width .4s ease; }
+
+.ai-teaser{ border-left: 4px solid var(--dawn-amber); }
+.ai-teaser h3{ font-family: var(--font-body); font-weight:600; }
+
+/* ---------- Buttons & inputs ---------- */
+.btn-primary, .btn-secondary{
+  font-family: var(--font-body); font-weight:600; font-size:0.9rem;
+  padding: 10px 18px; border-radius: 999px; cursor:pointer; border:none;
+}
+.btn-primary{ background: var(--night-indigo); color:#fff; }
+.btn-primary:hover{ background: var(--deep-plum); }
+.btn-secondary{ background: var(--bg-alt); color: var(--ink); border:1px solid var(--border); }
+.btn-secondary:hover{ background: var(--border); }
+
+label{ display:flex; flex-direction:column; gap:6px; font-size:0.85rem; color: var(--ink-soft); font-weight:500; }
+input, select{
+  font-family: var(--font-body); font-size:0.95rem; padding:9px 11px;
+  border-radius: var(--radius-sm); border:1px solid var(--border);
+  background: var(--bg); color: var(--ink);
+}
+input:focus, select:focus, button:focus-visible{
+  outline: 2px solid var(--midday-sky); outline-offset:1px;
+}
+.form-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:14px; }
+.inline-form{ display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; }
+.duration-input-row{ display:flex; gap:8px; }
+.duration-input-row input{ flex:1; min-width:0; }
+.duration-input-row select{ flex-shrink:0; width:auto; }
+.checkbox-row{ flex-direction:row; align-items:center; gap:8px; }
+.checkbox-row input{ width:auto; }
+.section-row{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+
+/* ---------- The Day Arc (signature element) ---------- */
+.arc-card{ padding-bottom: 8px; }
+.arc-head{ display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px; margin-bottom:6px;}
+.arc-sub{ font-size:0.82rem; color: var(--ink-soft); }
+.arc-wrap{ width:100%; }
+#dayArc{ width:100%; height:auto; display:block; }
+
+/* ---------- Prayer ---------- */
+.prayer-list{ display:flex; flex-direction:column; gap:10px; }
+.prayer-item{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 14px; border-radius: var(--radius-sm); background: var(--bg-alt);
+}
+.prayer-item.done{ background: var(--growth-green-dim); color:#fff; }
+.prayer-item .p-name{ font-weight:600; display:flex; align-items:center; gap:8px; }
+.prayer-toggle{
+  width:44px; height:24px; border-radius:999px; background: var(--border); position:relative; cursor:pointer; border:none;
+}
+.prayer-toggle::after{
+  content:''; position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:50%; background:#fff; transition: left .2s ease;
+}
+.prayer-toggle.on{ background: var(--growth-green); }
+.prayer-toggle.on::after{ left: 22px; }
+.quran-row{ display:flex; gap:16px; flex-wrap:wrap; align-items:flex-end; }
+
+/* ---------- Habits ---------- */
+.habit-add-row{ display:flex; gap:10px; }
+.habit-add-row input{ flex:1; }
+.habit-checklist{ display:flex; flex-direction:column; gap:10px; }
+.habit-row{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:12px 14px; background: var(--bg-alt); border-radius: var(--radius-sm);
+}
+.habit-row .h-left{ display:flex; align-items:center; gap:10px; }
+.habit-row .h-streak{ font-family: var(--font-mono); font-size:0.8rem; color: var(--ink-soft); }
+.habit-row .h-actions{ display:flex; align-items:center; gap:8px; }
+.habit-check{ width:24px; height:24px; border-radius:50%; border:2px solid var(--growth-green); background:none; cursor:pointer; color: var(--growth-green); }
+.habit-check.done{ background: var(--growth-green); color:#fff; }
+.habit-del{ background:none; border:none; color: var(--danger); cursor:pointer; font-size:1rem; }
+.cal-nav{ display:flex; align-items:center; gap:10px; font-family: var(--font-mono); font-size:0.85rem; }
+.calendar-grid{ display:grid; grid-template-columns: repeat(7,1fr); gap:6px; }
+.cal-cell{
+  aspect-ratio:1; border-radius:8px; background: var(--bg-alt); display:flex; flex-direction:column;
+  align-items:center; justify-content:center; font-size:0.75rem; color: var(--ink-soft); gap:2px;
+}
+.cal-cell .d{ font-family: var(--font-mono); }
+.cal-cell.empty{ background:none; }
+.cal-cell .dot{ width:6px; height:6px; border-radius:50%; background: var(--border); }
+.cal-cell.full .dot{ background: var(--growth-green); }
+.cal-cell.partial .dot{ background: var(--dawn-amber); }
+.cal-cell.today{ outline: 2px solid var(--midday-sky); }
+
+/* ---------- Fitness / Food lists ---------- */
+.list-block{ display:flex; flex-direction:column; gap:8px; }
+.list-row{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:10px 12px; background: var(--bg-alt); border-radius: var(--radius-sm); font-size:0.9rem;
+}
+.list-row .meta{ color: var(--ink-soft); font-size:0.8rem; }
+.list-row button{ background:none; border:none; color: var(--danger); cursor:pointer; }
+.meal-group{ margin-bottom:14px; }
+.meal-group h4{ margin:0 0 6px; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em; color: var(--ink-soft); }
+
+/* ---------- BMI ---------- */
+.bmi-row{ display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+.bmi-number{ font-family: var(--font-display); font-size:3rem; font-weight:700; color: var(--night-indigo); }
+[data-theme="dark"] .bmi-number{ color: var(--dawn-amber); }
+.bmi-category{ font-weight:600; margin-bottom:8px; }
+.bmi-scale{ position:relative; display:flex; width:280px; height:14px; border-radius:8px; overflow:hidden; }
+.bmi-seg{ flex:1; }
+.bmi-seg.under{ background:#8FB4D9; }
+.bmi-seg.normal{ background: var(--growth-green); }
+.bmi-seg.over{ background: var(--dawn-amber); }
+.bmi-seg.obese{ background: var(--danger); }
+.bmi-marker{ position:absolute; top:-4px; width:2px; height:22px; background: var(--ink); left:0%; }
+
+/* ---------- Water ---------- */
+.water-card{ display:flex; gap:30px; align-items:center; flex-wrap:wrap; }
+.water-visual{ text-align:center; }
+#waterGlassSvg{ width:110px; height:150px; }
+.glass-outline{ fill:none; stroke: var(--border); stroke-width:3; }
+.water-fill{ fill: var(--midday-sky); height:0; transition: y .3s ease, height .3s ease; }
+.water-count{ font-family: var(--font-mono); margin-top:6px; font-size:0.9rem; }
+.water-controls{ display:flex; flex-direction:column; gap:12px; }
+.water-btn-row{ display:flex; gap:10px; }
+
+/* ---------- AI ---------- */
+.ai-output{ margin-top:16px; display:flex; flex-direction:column; gap:10px; }
+.ai-line{ padding:12px 14px; border-radius: var(--radius-sm); background: var(--bg-alt); border-left:3px solid var(--midday-sky); font-size:0.92rem; }
+.ai-line.warn{ border-left-color: var(--danger); }
+.ai-line.good{ border-left-color: var(--growth-green); }
+
+/* ---------- Footer utility ---------- */
+::placeholder{ color: var(--ink-soft); opacity:0.6; }
+
+/* ---------- Responsive ---------- */
+@media (min-width: 720px){
+  .today-date{ display:inline; }
+  .nav-toggle{ display:none; }
+}
+@media (max-width: 719px){
+  .app-shell{ flex-direction:column; }
+  .sidenav{
+    width:100%; flex-direction:row; overflow-x:auto; border-right:none; border-bottom:1px solid var(--border);
+    position: fixed; top:62px; left:0; z-index:30; background: var(--card-bg);
+    transform: translateY(-120%); transition: transform .25s ease;
+  }
+  .sidenav.open{ transform: translateY(0); }
+  .nav-item span{ white-space:nowrap; }
+  .content{ padding: 18px 14px 50px; }
+  .bmi-scale{ width:100%; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation: none !important; transition: none !important; }
+}
